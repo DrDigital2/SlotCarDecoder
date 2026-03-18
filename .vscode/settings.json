@@ -1,0 +1,10 @@
+{
+  "cortex-debug.gdbPath": "/usr/bin/gdb-multiarch",
+  "cortex-debug.armToolchainPath": "/usr/bin",
+  "testMate.cpp.test.advancedExecutables": [
+    {
+      "pattern": "${workspaceFolder}/firmware/build-host-tests/unit_tests",
+      "cwd": "${workspaceFolder}/firmware/build-host-tests"
+    }
+  ]
+}

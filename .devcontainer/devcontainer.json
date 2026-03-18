@@ -1,0 +1,48 @@
+{
+    "name": "Debian GCC Dev",
+    "build": {
+      "dockerfile": "Dockerfile",
+      "context": ".."
+    },
+    "mounts": [
+    "source=${localEnv:HOME}/.ssh,target=/root/.ssh,type=bind,readonly"
+    ],
+    "runArgs": [
+    "--network=host"
+  ]
+  
+    // Mount the project folder into the container
+    "workspaceFolder": "/workspace",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  
+    // VSCode extensions to install inside the container
+    "customizations": {
+      "vscode": {
+        "extensions": [
+            "ms-vscode.cpptools",
+            "ms-vscode.cpptools-themes",
+            "ms-vscode.cmake-tools",
+            "twxs.cmake",
+            "openai.chatgpt",
+            "ms-vscode.cpptools-extension-pack",
+            "marus25.cortex-debug",
+            "streetsidesoftware.code-spell-checker",
+            "matepek.vscode-catch2-test-adapter"
+        ],
+        "settings": {
+          "terminal.integrated.defaultProfile.linux": "bash",
+          "C_Cpp.default.compilerPath": "/usr/bin/arm-none-eabi-gcc",
+          "C_Cpp.default.intelliSenseMode": "linux-gcc-x64"
+        }
+      }
+    },
+  
+    // Run as root inside the container (or change to a named user)
+    "remoteUser": "root",
+  
+    // Forward ports if needed (e.g. for a server project)
+    // "forwardPorts": [8080],
+  
+    // Post-create command runs once after the container is built
+    "postCreateCommand": "arm-none-eabi-gcc --version && avr-gcc --version && sdcc --version && echo 'Firmware dev container ready (STM32 + STM8 + ATmega8)'"
+  }

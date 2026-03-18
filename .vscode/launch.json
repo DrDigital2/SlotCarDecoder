@@ -1,0 +1,36 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Cortex Debug: Native (127.0.0.1)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "servertype": "jlink",
+      //"gdbPath": "/usr/bin/gdb-multiarch",
+      "serverpath": "/opt/SEGGER/JLink/JLinkGDBServer",
+      //"serverArgs": ["-AutoUpdateFW", "0"],
+      "ipAddress": "127.0.0.1",
+      "device": "STM32C011F4",
+      "svdFile": "${workspaceFolder}/firmware/debug/STM32C011.svd",
+      "executable": "${workspaceFolder}/firmware/build/blink_pa0_pa6.elf",
+      "runToEntryPoint": "main",
+      "showDevDebugOutput": "raw"
+    },
+    {
+      "name": "Cortex Debug: External GDB Server",
+      "type": "cortex-debug",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "servertype": "external",
+      "gdbPath": "/usr/bin/gdb-multiarch",
+      "gdbTarget": "127.0.0.1:50000",
+      "device": "STM32C011F4",
+      "svdFile": "${workspaceFolder}/firmware/debug/STM32C011.svd",
+      "executable": "${workspaceFolder}/firmware/build/blink_pa0_pa6.elf",
+      "runToEntryPoint": "main",
+      "showDevDebugOutput": "raw",
+      "preLaunchTask": "Start JLink GDB Server"
+    }
+  ]
+}
